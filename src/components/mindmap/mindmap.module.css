@@ -1,0 +1,226 @@
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f8;
+  color: #1f2933;
+  font-size: 14px;
+}
+
+.app button,
+.picker {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app button:hover:not(:disabled),
+.app button[aria-expanded="true"],
+.picker:hover {
+  background: #e8edf2;
+}
+
+.app button:disabled {
+  color: #6b7683;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.app button:focus-visible,
+.picker:focus-visible {
+  outline: 2px solid #2563a8;
+  outline-offset: -2px;
+}
+
+.bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+  background: #fff;
+  border-bottom: 1px solid #d6dde4;
+}
+
+.picker {
+  flex: 0 1 220px;
+  min-width: 0;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.panel {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #d6dde4;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(31 41 51 / 0.14);
+}
+
+.filePanel {
+  top: calc(100% + 6px);
+  left: 10px;
+  display: grid;
+  padding: 6px;
+}
+
+.filePanel button {
+  text-align: left;
+}
+
+.app .danger {
+  color: #b3261e;
+}
+
+.helpPanel {
+  top: calc(100% + 6px);
+  right: 10px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 18px;
+  padding: 14px 18px;
+}
+
+.helpPanel dt {
+  font-weight: 600;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.canvas [data-node] {
+  cursor: pointer;
+}
+
+.dragging,
+.dragging [data-node] {
+  cursor: grabbing;
+}
+
+.input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 16px;
+  resize: none;
+  overflow: hidden;
+  background: #fff;
+  color: #1f2933;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.editing {
+  opacity: 1;
+  pointer-events: auto;
+  outline: 4px solid;
+}
+
+.dock {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  transform: translateX(-50%);
+}
+
+.group {
+  display: flex;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid #d6dde4;
+  border-radius: 9px;
+  box-shadow: 0 2px 10px rgb(31 41 51 / 0.1);
+}
+
+.colorPanel {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  transform: translateX(-50%);
+}
+
+.app .swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.app .swatch[aria-pressed="true"] {
+  outline: 2px solid #1f2933;
+  outline-offset: 2px;
+}
+
+.notice {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 14px;
+  background: #fff4e0;
+  border: 1px solid #e0b060;
+  border-radius: 8px;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 600px) {
+  .app {
+    font-size: 13px;
+  }
+
+  .app button,
+  .picker {
+    padding: 0 9px;
+  }
+
+  .app .swatch {
+    padding: 0;
+  }
+
+  /* キーボード操作の一覧なので、スマホでは出さない */
+  .helpButton {
+    display: none;
+  }
+}
